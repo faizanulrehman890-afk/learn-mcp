@@ -1,6 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/server";
-import { registerGetTime } from "./tools/get-time.ts";
-import { registerGreet } from "./tools/greet.ts";
+import { registerCreateNote } from "./tools/create-note.ts";
+import { registerDeleteNote } from "./tools/delete-note.ts";
+import { registerGetNote } from "./tools/get-note.ts";
+import { registerListNotes } from "./tools/list-notes.ts";
 
 /**
  * The server factory. createMcpHandler calls this once for EVERY request, so each
@@ -15,8 +17,10 @@ export function createServer(): McpServer {
 	});
 
 	// Registered fresh on this request's server, so no tool state is shared between requests.
-	registerGreet(server);
-	registerGetTime(server);
+	registerListNotes(server);
+	registerGetNote(server);
+	registerCreateNote(server);
+	registerDeleteNote(server);
 
 	return server;
 }
